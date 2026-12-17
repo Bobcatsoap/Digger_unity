@@ -68,7 +68,9 @@ compared oriented triangle corners (positions, normals, vertex fallback data),
 chart samples, original decal/ground files, rig bytes and a 42,000-step
 kinematics run. Machine and sky vertex/fragment HLSL were compiled offline
 against Unity's URP 17.7 headers with DXC (including a machine
-instancing/cascaded-shadow variant). Offline Blender side-by-side proofs use
+instancing/cascaded-shadow variant). The runtime and editor C# also compiled
+against Unity 6000.7.0f1 official managed references without opening the
+Editor. Offline Blender side-by-side proofs use
 the actual runtime mesh and baked inputs with the same camera and lighting
 on each side; they do not reproduce Unity's live shadows, reflection or
 frame-rate. Actual Editor asset import, Play Mode and Windows GPU
