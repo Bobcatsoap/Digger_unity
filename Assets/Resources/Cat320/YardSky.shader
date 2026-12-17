@@ -2,6 +2,10 @@ Shader "DiggerPC/Training Yard Sky"
 {
     Properties
     {
+        _QuarrySky ("Quarry HDR panorama", 2D)="black" {}
+        _QuarryGain ("Visible sky gain", Float)=.718
+        _QuarryHaze ("Yard haze at panorama horizon", Color)=(.46,.48,.48,1)
+        [HideInInspector] _UseQuarry ("Quarry panorama enabled", Float)=0
         _Zenith ("Zenith", Color)=(0.23,.46,.62,1)
         _Horizon ("Horizon", Color)=(.65,.74,.77,1)
         _Ground ("Terrain haze", Color)=(.30,.33,.31,1)
@@ -13,10 +17,15 @@ Shader "DiggerPC/Training Yard Sky"
         Pass
         {
             HLSLPROGRAM
+            #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            float4 _Zenith,_Horizon,_Ground;
+            TEXTURE2D(_QuarrySky); SAMPLER(sampler_QuarrySky);
+            CBUFFER_START(UnityPerMaterial)
+            float4 _Zenith,_Horizon,_Ground,_QuarryHaze;
+            float _QuarryGain, _UseQuarry;
+            CBUFFER_END
             struct A {float4 vertex:POSITION;};
             struct V {float4 pos:SV_POSITION;float3 sky:TEXCOORD0;};
             V vert(A i) {V o;o.pos=TransformObjectToHClip(i.vertex.xyz);o.sky=i.vertex.xyz;return o;}
@@ -28,6 +37,20 @@ Shader "DiggerPC/Training Yard Sky"
             }
             half4 frag(V i):SV_Target {
                 float3 u=normalize(i.sky);
+                UNITY_BRANCH
+                if (_UseQuarry>.5) {
+                    // The panorama is already rotated from the Blender master into
+                    // Unity latitude-longitude convention. Its companion cubemap
+                    // uses the same orientation.
+                    float2 uv=float2(.5-atan2(u.z,u.x)*.1591549431,
+                                     .5+asin(clamp(u.y,-1,1))*.3183098862);
+                    float3 hdr=SAMPLE_TEXTURE2D(_QuarrySky,sampler_QuarrySky,uv).rgb*_QuarryGain;
+                    float peak=max(hdr.r,max(hdr.g,hdr.b));
+                    // Keep the bright solar disc finite without darkening the sky.
+                    hdr*=rcp(1+max(0,peak-2.2)*.18);
+                    float haze=1-smoothstep(.003,.076,abs(u.y));
+                    return half4(lerp(hdr,_QuarryHaze.rgb,haze),1);
+                }
                 float h=saturate(u.y);
                 float3 a=lerp(_Horizon.rgb,_Zenith.rgb,pow(h,.68));
                 float2 p=u.xz/max(.09,h)*4.2+float2(4,10);

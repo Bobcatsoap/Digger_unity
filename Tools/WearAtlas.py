@@ -4,11 +4,12 @@ This module belongs to export_digger.py. Invoke that exporter on a copy of the s
 the bake scene it writes is disposable and is never the original model.
 """
 from pathlib import Path
+from ShoeNormals import support_faces
 import json, math
 import numpy as np
 import bpy
 
-SIZES={'Upper':2048,'Boom':2048,'Bucket':2048,'Stick':1024,'Base':1024}
+SIZES={'Upper':2048,'Boom':2048,'Bucket':2048,'Stick':1024,'Base':1024,'Shoe':1024}
 SHELL_SCOPE={
  'Upper':('swing frame','formed skirt','monobloc','c4.4','upper swage','service panel','filter module','mid / infill','service swage','cab intake cowl','hood / stiffening header','engine access','access door','right bank','access / polymer','toolbox','boom foot'),
  'Boom':('boom • welded box','upper flange','lower flange','boom fork','bushing backing','web doubler','stick cylinder / saddle'),
@@ -24,7 +25,7 @@ POLICY={
  'Base':(.43,('10','14','18')),
 }
 
-def scan(o, dg):
+def scan(o, dg, shoe_flat=False):
  """Read a live evaluated object without changing the original object or its numbering."""
  e=o.evaluated_get(dg)
  m=e.to_mesh(preserve_all_data_layers=False,depsgraph=dg)
@@ -34,13 +35,16 @@ def scan(o, dg):
  m.calc_loop_triangles()
  pos=np.empty((len(m.vertices),3),dtype=np.float32);m.vertices.foreach_get('co',pos.ravel())
  a=np.array(e.matrix_world.to_3x3())
+ loc=pos.copy()
  pos=(pos@a.T+np.array(e.matrix_world.translation)).astype(np.float32)
  ix=np.empty((len(m.loop_triangles),3),dtype=np.int32)
  m.loop_triangles.foreach_get('loops',ix.ravel())
  vi=np.empty(len(m.loops),dtype=np.int32);m.loops.foreach_get('vertex_index',vi)
  share=vi[ix]
  nm=np.empty((len(m.loops),3),dtype=np.float32);m.corner_normals.foreach_get('vector',nm.ravel())
- nm=(nm@np.linalg.inv(a))[ix].reshape(-1,3).astype(np.float32)
+ nm=nm[ix]
+ if shoe_flat:nm=support_faces(loc,share,nm)
+ nm=(nm@np.linalg.inv(a)).reshape(-1,3).astype(np.float32)
  nm/=np.maximum(1.e-8,np.linalg.norm(nm,axis=1))[:,None]
  mi=np.empty(len(ix),dtype=np.int32);m.loop_triangles.foreach_get('material_index',mi)
  x=pos[share];plane=np.cross(x[:,1]-x[:,0],x[:,2]-x[:,0]);area=np.linalg.norm(plane,axis=1)
@@ -89,6 +93,7 @@ class SurfacePrep:
   self.report={}
  def qualifies(self,o,g):
   if g not in self.groups:return False
+  if g=='Shoe':return True
   cutoff,prefix=POLICY[g]
   name=' '.join(o.name.lower().split())
   if not name.startswith(SHELL_SCOPE[g]):return False
@@ -101,7 +106,7 @@ class SurfacePrep:
   low={g:[] for g in self.groups}
   highs={d['name'] for arr in self.high.values() for d in arr}
   for o,g in wanted:
-   if o.name in highs:low[g].append(scan(o,dg))
+   if o.name in highs:low[g].append(scan(o,dg,shoe_flat=g=='Shoe'))
   for ob in list(bpy.context.selected_objects):ob.select_set(False)
   for g in self.groups:
    after=low[g]

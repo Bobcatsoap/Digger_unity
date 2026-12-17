@@ -56,10 +56,13 @@ namespace DiggerPC
             if (!instanced)
             {
                 trackRenderers=new Transform[tracks.Length];
+                var shoeProps=new MaterialPropertyBlock();
                 for(int i=0;i<tracks.Length;i++)
                 {
                     trackRenderers[i]=Node("Shoe "+(i+1).ToString("D2"),Base);
-                    AddMesh(trackRenderers[i].gameObject,shoe,shoeMaterials,"Shoe");
+                    var renderer=AddMesh(trackRenderers[i].gameObject,shoe,shoeMaterials,"Shoe");
+                    shoeProps.SetFloat("_ShoeSeed",i+1);
+                    renderer.SetPropertyBlock(shoeProps);
                 }
             }
 
@@ -180,6 +183,7 @@ namespace DiggerPC
                 baked.SetTexture("_BakedNormal",normal);
                 baked.SetTexture("_BakedSurface",surface);
                 baked.SetFloat("_PbrAtlas",1);
+                if(key=="baked_shoe")baked.SetFloat("_TrackShoe",1);
                 materials.Add(key,baked);
                 return baked;
             }
