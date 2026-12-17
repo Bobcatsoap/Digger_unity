@@ -1,0 +1,282 @@
+{
+  "triangles": {
+    "Base": 178126,
+    "Boom": 91660,
+    "Bucket": 55760,
+    "Cab": 88882,
+    "CrowdBarrel": 12238,
+    "CrowdRod": 1038,
+    "LiftLBarrel": 11314,
+    "LiftLRod": 2114,
+    "LiftRBarrel": 11314,
+    "LiftRRod": 2114,
+    "Link": 5120,
+    "Rocker": 1280,
+    "Shoe": 826,
+    "Stick": 40928,
+    "ToolBarrel": 11790,
+    "ToolRod": 1038,
+    "Upper": 169970
+  },
+  "unique": 685512,
+  "drawn": 765634,
+  "materials": {
+    "11  /  Shoe   •   Mn steel": {
+      "type": "machine",
+      "metallic": 0.5311999881267547,
+      "roughness": 0.5400000214576721,
+      "sRGB": "5A5146"
+    },
+    "12  /  Friction rail": {
+      "type": "machine",
+      "metallic": 0.6557000178098679,
+      "roughness": 0.3700000047683716,
+      "sRGB": "998C79"
+    },
+    "14  /  Hot rolled": {
+      "type": "machine",
+      "metallic": 0.5311999881267547,
+      "roughness": 0.5299999713897705,
+      "sRGB": "403D38"
+    },
+    "13  /  Axle boss  •  oxide": {
+      "type": "machine",
+      "metallic": 0.4398999762535095,
+      "roughness": 0.6299999952316284,
+      "sRGB": "634C39"
+    },
+    "10  /  Carbody   •   graphite": {
+      "type": "machine",
+      "metallic": 0.3983999910950661,
+      "roughness": 0.5400000214576721,
+      "sRGB": "303030"
+    },
+    "27  /  Lithium grease": {
+      "type": "machine",
+      "metallic": 0.16600000247359276,
+      "roughness": 0.20999999344348907,
+      "sRGB": "352616"
+    },
+    "21  /  Cab   •   anthracite finish": {
+      "type": "machine",
+      "metallic": 0.22410000890493392,
+      "roughness": 0.28999999165534973,
+      "sRGB": "252629"
+    },
+    "manual": "packed authored transfer",
+    "05  /  Sill  •  heavy enamel": {
+      "type": "machine",
+      "metallic": 0.14110000148415563,
+      "roughness": 0.3199999928474426,
+      "sRGB": "E9A11E"
+    },
+    "24  /  Glass edging   •   graphite": {
+      "type": "machine",
+      "metallic": 0.05810000024735927,
+      "roughness": 0.4699999988079071,
+      "sRGB": "0E0F10"
+    },
+    "03  /  Service panels   •  enamel": {
+      "type": "machine",
+      "metallic": 0.12450000494718551,
+      "roughness": 0.2800000011920929,
+      "sRGB": "F6AF10"
+    },
+    "47  /  Tail    •   textured acrylic": {
+      "type": "machine",
+      "metallic": 0.09129999950528145,
+      "roughness": 0.20999999344348907,
+      "sRGB": "981809"
+    },
+    "04  /  Cast bosses": {
+      "type": "machine",
+      "metallic": 0.2573000019788742,
+      "roughness": 0.38999998569488525,
+      "sRGB": "E49908"
+    },
+    "01  /  Highway yellow  •  powder coat": {
+      "type": "machine",
+      "metallic": 0.16600000247359276,
+      "roughness": 0.3199999928474426,
+      "sRGB": "F0AB05"
+    },
+    "25  /  Shadow trap": {
+      "type": "machine",
+      "metallic": 0.0,
+      "roughness": 0.8299999833106995,
+      "sRGB": "090B0B"
+    },
+    "26  /  Galvanized intake  •   patina": {
+      "type": "machine",
+      "metallic": 0.48139998614788054,
+      "roughness": 0.4399999976158142,
+      "sRGB": "98702C"
+    },
+    "16  /  Flange   •   Fe Zn": {
+      "type": "machine",
+      "metallic": 0.6473999762535095,
+      "roughness": 0.38999998569488525,
+      "sRGB": "9B9A90"
+    },
+    "41  /  Console    •    polymer": {
+      "type": "machine",
+      "metallic": 0.03319999925792217,
+      "roughness": 0.5400000214576721,
+      "sRGB": "333333"
+    },
+    "18  /  Jet black   •   enamel": {
+      "type": "machine",
+      "metallic": 0.3983999910950661,
+      "roughness": 0.2800000011920929,
+      "sRGB": "202224"
+    },
+    "48  /  Rear vision": {
+      "type": "machine",
+      "metallic": 0.69,
+      "roughness": 0.08699999749660492,
+      "sRGB": "CEDEDE"
+    },
+    "02  /  Weld   •  factory glaze": {
+      "type": "machine",
+      "metallic": 0.19090000346302985,
+      "roughness": 0.3700000047683716,
+      "sRGB": "D9911B"
+    },
+    "55  /  Hot stainless   •   shell": {
+      "type": "machine",
+      "metallic": 0.6872400075197219,
+      "roughness": 0.3540000021457672,
+      "sRGB": "988879"
+    },
+    "23  /  SAE 100 R12   •   nitrile braid": {
+      "type": "machine",
+      "metallic": 0.020750000309199094,
+      "roughness": 0.5400000214576721,
+      "sRGB": "282725"
+    },
+    "20  /  Brass / passivated": {
+      "type": "machine",
+      "metallic": 0.5976000237464905,
+      "roughness": 0.3199999928474426,
+      "sRGB": "B99759"
+    },
+    "15  /  Black oxide": {
+      "type": "machine",
+      "metallic": 0.4398999762535095,
+      "roughness": 0.3499999940395355,
+      "sRGB": "191B1D"
+    },
+    "22  /  EPDM / compression": {
+      "type": "machine",
+      "metallic": 0.03319999925792217,
+      "roughness": 0.5799999833106995,
+      "sRGB": "171819"
+    },
+    "canister": "packed authored transfer",
+    "port": "packed authored transfer",
+    "45  /  Amber": {
+      "type": "machine",
+      "metallic": 0.04979999888688326,
+      "roughness": 0.25999999046325684,
+      "sRGB": "F79215"
+    },
+    "44  /  Emergency stop": {
+      "type": "machine",
+      "metallic": 0.02489999944344163,
+      "roughness": 0.33000001311302185,
+      "sRGB": "BB2715"
+    },
+    "49  /  Laminated safety    •   grey cyan": {
+      "type": "glass",
+      "metallic": 0.69,
+      "roughness": 0.04100000113248825,
+      "sRGB": "5C7978"
+    },
+    "42  /  Cab interior   •   warm grey": {
+      "type": "machine",
+      "metallic": 0.02489999944344163,
+      "roughness": 0.5299999713897705,
+      "sRGB": "898785"
+    },
+    "49b  /  Optical glass": {
+      "type": "machine",
+      "metallic": 0.69,
+      "roughness": 0.08500000089406967,
+      "sRGB": "DDDFD7"
+    },
+    "40  /  Seat   •   woven fabric": {
+      "type": "machine",
+      "metallic": 0.0,
+      "roughness": 0.7400000095367432,
+      "sRGB": "454442"
+    },
+    "43  /  Safety white": {
+      "type": "machine",
+      "metallic": 0.016599999628961085,
+      "roughness": 0.44999998807907104,
+      "sRGB": "EFEBDD"
+    },
+    "53  /  Graphite   •   nylon centre insert": {
+      "type": "machine",
+      "metallic": 0.0,
+      "roughness": 0.7080000042915344,
+      "sRGB": "373941"
+    },
+    "54  /  Charcoal  •  twill bolster": {
+      "type": "machine",
+      "metallic": 0.0,
+      "roughness": 0.6489999890327454,
+      "sRGB": "242329"
+    },
+    "58  /  Amber Fresnel beacon": {
+      "type": "machine",
+      "metallic": 0.10458000168204307,
+      "roughness": 0.21299999952316284,
+      "sRGB": "E67807"
+    },
+    "keypad": "packed authored transfer",
+    "lockout": "packed authored transfer",
+    "31  /  HD liner   •   burnished earth": {
+      "type": "machine",
+      "metallic": 0.5976000237464905,
+      "roughness": 0.4300000071525574,
+      "sRGB": "846B51"
+    },
+    "32  /  Ground engaging tools   •   heat treated": {
+      "type": "machine",
+      "metallic": 0.6557000178098679,
+      "roughness": 0.36000001430511475,
+      "sRGB": "A49982"
+    },
+    "30  /  HD shell    •   abrasion": {
+      "type": "machine",
+      "metallic": 0.39009999901056286,
+      "roughness": 0.4699999988079071,
+      "sRGB": "E7A128"
+    },
+    "33  /  Weld bead   •   slag": {
+      "type": "machine",
+      "metallic": 0.5063000118732452,
+      "roughness": 0.4300000071525574,
+      "sRGB": "766047"
+    },
+    "19  /  Galvanised tube  •  enamel": {
+      "type": "machine",
+      "metallic": 0.3569000059366226,
+      "roughness": 0.3100000023841858,
+      "sRGB": "D99428"
+    },
+    "sig": "packed authored transfer",
+    "id": "packed authored transfer",
+    "risk": "packed authored transfer",
+    "plate": "packed authored transfer",
+    "classic": "packed authored transfer",
+    "tool": "packed authored transfer",
+    "monitor_dual": "packed authored transfer",
+    "ccd0": "packed authored transfer",
+    "monitor_guides0": "packed authored transfer",
+    "ccd1": "packed authored transfer",
+    "monitor_guides1": "packed authored transfer"
+  },
+  "source": "CAT_320_Next_Gen.blend"
+}
