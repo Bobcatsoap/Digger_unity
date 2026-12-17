@@ -15,6 +15,7 @@
 **/[Bb]in/
 **/[Oo]bj/
 **/__pycache__/
+/*.csproj
 *.csproj.user
 *.sln
 *.slnx
