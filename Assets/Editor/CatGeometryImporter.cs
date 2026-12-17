@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 
 namespace DiggerPC.Editor
 {
-    [ScriptedImporter(1,"dcat")]
+    [ScriptedImporter(2,"dcat")]
     public sealed class CatGeometryImporter : ScriptedImporter
     {
         public override void OnImportAsset(AssetImportContext context)
@@ -59,6 +59,10 @@ namespace DiggerPC.Editor
                 mesh.SetVertices(vertices);mesh.SetNormals(normals);mesh.SetUVs(0,uvs);mesh.SetUVs(1,shading);mesh.SetColors(colors);
                 mesh.subMeshCount=materials;
                 for(int i=0;i<materials;i++)mesh.SetIndices(sub[i],MeshTopology.Triangles,i,false);
+                // Generated atlas UV0 uses MikkTSpace as in Blender. Only atlas-bearing
+                // meshes need the extra vertex data; crawler shoes stay unchanged.
+                if(keys.Any(k=>k.StartsWith("baked_",StringComparison.Ordinal)))
+                    mesh.RecalculateTangents();
                 mesh.RecalculateBounds();
                 mesh.UploadMeshData(false);
                 context.AddObjectToAsset(name,mesh);
