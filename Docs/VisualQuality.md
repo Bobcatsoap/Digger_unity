@@ -21,17 +21,26 @@ from a copy and was not modified. The runtime does not depend on that copy.
    local ambient occlusion**. The Unity shader uses one minus roughness
    for smoothness and passes the texture inputs to URP's PBR lighting;
    directional lighting and contact shadows are not baked into albedo.
-5. The practice yard uses the original model's CC0
-   [Quarry 02](https://polyhaven.com/a/quarry_02) as a reduced HDR reflection
-   environment, separate from the visible procedural sky. A standard
-   prefiltered cubemap provides the reflection levels. If the cubemap is
-   unavailable, the previous generated reflection remains the fallback.
+5. The shared crawler shoe uses a sixth 1K atlas. Its broad decks and
+   straight grouser walls use properly supported normals without adding any
+   triangles; bevels remain actual geometry. Worn steel stays on contact
+   points. More matte dirt varies with the plate's stable instance index,
+   not with the position on the ground.
+6. The practice yard uses the original model's CC0
+   [Quarry 02](https://polyhaven.com/a/quarry_02) as its visible 2K sky and
+   glossy reflection. The master uses a -96 degree Blender world rotation,
+   .78 strength for camera rays and 1.138 for illumination with a cool tint.
+   The panorama and prefiltered cubemap share that orientation; the
+   real-time shadow follows the measured HDR solar direction. Ambient and
+   fog colors are sampled from the same image. The Cycles AgX look and
+   cinematography lights aren't duplicated. The procedural sky remains a
+   fallback if the panorama or profile cannot load.
 
 Color is imported as sRGB; masks and tangent normals are linear; all use
 mipmaps. Standalone import requests BC7 for color and the packed mask, BC5 for
 normal and BC6H for the environment. 3 × 2K and 2 × 1K atlas sets correspond to
-approximately **56 MiB with all atlas mips** on Standalone before the small
-environment and mesh attributes. That is a format budget, not a profiler
+approximately **60 MiB with all atlas mips** on Standalone including the
+shoe set, before the environment and mesh attributes. That is a format budget, not a profiler
 measurement. Five additional material slots are split across the existing
 renderers, with **765,634 machine triangles drawn** (including 98 shoes),
 as before. There is no new per-frame simulation logic.

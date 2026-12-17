@@ -481,6 +481,84 @@
           "weak_or_backface_percent": 0.528
         }
       ]
+    },
+    "Shoe": {
+      "resolution": 1024,
+      "parts": [
+        "GLT  |  LH  •  01"
+      ],
+      "part_count": 1,
+      "original_triangles": 14516,
+      "realtime_triangles": 826,
+      "uv_area": 0.4468,
+      "uv_degenerate": 0,
+      "channels": {
+        "Color": "sRGB",
+        "Normal": "Tangent, linear data",
+        "Surface": "R Metallic, G Roughness, B Self AO"
+      },
+      "source_materials": [
+        "11  /  Shoe   •   Mn steel",
+        "12  /  Friction rail",
+        "13  /  Axle boss  •  oxide",
+        "14  /  Hot rolled"
+      ],
+      "bakes": [
+        {
+          "channel": "color",
+          "bytes": 1267362,
+          "encoding": "sRGB",
+          "filled": 0.694,
+          "rgb_stdev": [
+            0.06434,
+            0.06912,
+            0.07165
+          ],
+          "mean": [
+            0.39163,
+            0.34135,
+            0.2916
+          ],
+          "dimension": 1024
+        },
+        {
+          "channel": "surface",
+          "bytes": 1298329,
+          "encoding": "Non-Color",
+          "filled": 0.694,
+          "rgb_stdev": [
+            0.17019,
+            0.11442,
+            0.38674
+          ],
+          "mean": [
+            0.45266,
+            0.60422,
+            0.42035
+          ],
+          "dimension": 1024
+        },
+        {
+          "channel": "normal",
+          "bytes": 1316614,
+          "encoding": "Non-Color",
+          "filled": 1.0,
+          "rgb_stdev": [
+            0.12275,
+            0.09004,
+            0.13824
+          ],
+          "mean": [
+            0.50246,
+            0.50154,
+            0.95327
+          ],
+          "dimension": 1024,
+          "validation": "Negative and ambiguous projection rays flatten progressively; grazing slope capped for BC5 forward-hemisphere reconstruction.",
+          "weak_or_backface_percent": 2.472
+        }
+      ],
+      "normalTreatment": "Major plate decks and straight walls use the supporting geometric plane; original bevels retained; no additional triangles"
     }
   }
 }

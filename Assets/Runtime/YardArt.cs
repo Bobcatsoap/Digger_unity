@@ -17,6 +17,14 @@ namespace DiggerPC
         readonly Transform parent;
         readonly MachineRig machine;
 
+        [Serializable]
+        sealed class QuarryProfile
+        {
+            public Vector3 sunDirection=Vector3.zero;
+            public Color sky=Color.gray,equator=Color.gray,ground=Color.gray,fog=Color.gray;
+            public float visibleGain=.718f;
+        }
+
         public YardArt(Transform root,MachineRig model)
         {
             machine=model;parent=MachineRig.Node("Slate Cut | practice yard",root);
@@ -35,10 +43,33 @@ namespace DiggerPC
             RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;
             RenderSettings.fogColor=new Color(.65f,.71f,.72f);RenderSettings.fogDensity=.0108f;
             Shader skyShader=Resources.Load<Shader>("Cat320/YardSky");
-            if(skyShader)RenderSettings.skybox=new Material(skyShader);
-            RenderSettings.defaultReflectionMode=DefaultReflectionMode.Custom;
-            // The HDRI is specular only; the existing procedural sky stays the background.
+            var daylight=Resources.Load<Texture2D>("Cat320/PBR/QuarrySky");
+            var lightSource=Resources.Load<TextAsset>("Cat320/PBR/QuarryProfile");
             var quarry=Resources.Load<Cubemap>("Cat320/PBR/QuarryReflection");
+            var profile=lightSource?JsonUtility.FromJson<QuarryProfile>(lightSource.text):null;
+            bool useQuarry=skyShader&&daylight&&profile!=null&&profile.sunDirection.sqrMagnitude>.9f;
+            if(skyShader)
+            {
+                var skyMaterial=new Material(skyShader){name="CAT / Practice yard sky"};
+                if(useQuarry)
+                {
+                    skyMaterial.SetFloat("_UseQuarry",1);
+                    skyMaterial.SetTexture("_QuarrySky",daylight);
+                    skyMaterial.SetFloat("_QuarryGain",profile.visibleGain);
+                    skyMaterial.SetColor("_QuarryHaze",profile.fog);
+                }
+                RenderSettings.skybox=skyMaterial;
+            }
+            if(useQuarry)
+            {
+                // One coherent sun direction: the HDR solar disc and real-time shadow.
+                sun.transform.rotation=Quaternion.LookRotation(-profile.sunDirection,Vector3.up);
+                RenderSettings.ambientSkyColor=profile.sky;
+                RenderSettings.ambientEquatorColor=profile.equator;
+                RenderSettings.ambientGroundColor=profile.ground;
+                RenderSettings.fogColor=profile.fog;
+            }
+            RenderSettings.defaultReflectionMode=DefaultReflectionMode.Custom;
             RenderSettings.customReflectionTexture=quarry ? quarry : Reflection();
             RenderSettings.reflectionIntensity=quarry ? .79f : .57f;
 

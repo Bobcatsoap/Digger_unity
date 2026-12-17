@@ -8,6 +8,8 @@ Shader "DiggerPC/Machine Surface"
         [Normal] _BakedNormal ("Source bevel & surface normals", 2D) = "bump" {}
         _BakedSurface ("Source metallic / roughness / occlusion", 2D) = "white" {}
         [HideInInspector] _PbrAtlas ("Use dedicated wear atlas", Float) = 0
+        [HideInInspector] _TrackShoe ("Track steel finish", Float) = 0
+        [HideInInspector] _ShoeSeed ("Non-instanced shoe seed", Float) = 0
         _BaseColor ("Multiplier (linear)", Color) = (1,1,1,1)
         _Soil ("Yard surface", Range(0,1)) = 0
         _Wear ("Surface patina", Range(0,1)) = 0.72
@@ -51,6 +53,8 @@ Shader "DiggerPC/Machine Surface"
             float _Soil;
             float _Wear;
             float _PbrAtlas;
+            float _TrackShoe;
+            float _ShoeSeed;
             CBUFFER_END
             struct A {
                 float3 p:POSITION; float3 n:NORMAL; float4 color:COLOR; float2 uv:TEXCOORD0; float2 surface:TEXCOORD1; float4 tangent:TANGENT;
@@ -59,7 +63,7 @@ Shader "DiggerPC/Machine Surface"
             struct V {
                 float4 positionCS:SV_POSITION; float3 world:TEXCOORD0; float3 normal:TEXCOORD1; float3 local:TEXCOORD2;
                 float4 color:TEXCOORD3; float2 surface:TEXCOORD4; half fog:TEXCOORD5; half3 vertexSH:TEXCOORD6;
-                float2 uv:TEXCOORD7; half4 tangentWS:TEXCOORD8;
+                float2 uv:TEXCOORD7; half4 tangentWS:TEXCOORD8; nointerpolation half shoeSeed:TEXCOORD9;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -69,6 +73,12 @@ Shader "DiggerPC/Machine Surface"
                 o.positionCS=a.positionCS;o.world=a.positionWS;o.normal=TransformObjectToWorldNormal(i.n);o.local=i.p;
                 o.color=i.color;o.surface=i.surface;o.fog=ComputeFogFactor(o.positionCS.z);
                 o.uv=i.uv;
+                float shoe=_ShoeSeed;
+                #if defined(UNITY_INSTANCING_ENABLED)
+                    // Instance index follows the physical plate, not a point on the ground.
+                    shoe=float(unity_InstanceID)+1.0;
+                #endif
+                o.shoeSeed=frac(shoe*.61803399);
                 o.tangentWS=half4(TransformObjectToWorldDir(i.tangent.xyz,false),i.tangent.w*GetOddNegativeScale());
                 OUTPUT_SH(o.normal,o.vertexSH);
                 return o;
@@ -88,13 +98,26 @@ Shader "DiggerPC/Machine Surface"
                     s.metallic=material.r;
                     s.smoothness=1-material.g;
                     s.occlusion=lerp(.34,1,material.b);
+                    UNITY_BRANCH
+                    if (_TrackShoe>.5)
+                    {
+                        // Only the source friction-rail material has a polished contact band.
+                        half rail=1-smoothstep(.38,.52,i.surface.x);
+                        float2 dirtUV=i.local.xz*float2(3.7,8.8)+float2(i.shoeSeed*7.31,i.shoeSeed*3.83);
+                        half grit=dot(SAMPLE_TEXTURE2D(_Detail,sampler_Detail,dirtUV).rgb,half3(.25,.51,.24));
+                        half dust=smoothstep(.26,.76,grit*2.1+i.shoeSeed*.26)*(1-rail*.88);
+                        s.albedo=lerp(s.albedo*lerp(.82,1.03,i.shoeSeed),half3(.114,.086,.055),dust*.51);
+                        s.metallic=lerp(material.r*lerp(.76,.31,dust),max(.44,material.r*.86),rail);
+                        s.smoothness=1-lerp(lerp(.73,.95,saturate(material.g*.58+dust*.42)),
+                                            lerp(.48,.67,material.g),rail);
+                    }
                     float3 tangent=i.tangentWS.xyz-nw*dot(nw,i.tangentWS.xyz);
                     float tangentLengthSq=dot(tangent,tangent);
                     if (tangentLengthSq>.001)
                     {
                         tangent*=rsqrt(tangentLengthSq);
                         float3 bitangent=cross(nw,tangent)*i.tangentWS.w;
-                        s.normalTS=UnpackNormalScale(SAMPLE_TEXTURE2D(_BakedNormal,sampler_BakedNormal,i.uv),1);
+                        s.normalTS=UnpackNormalScale(SAMPLE_TEXTURE2D(_BakedNormal,sampler_BakedNormal,i.uv),lerp(1,.30,_TrackShoe));
                         nw=NormalizeNormalPerPixel(tangent*s.normalTS.x+bitangent*s.normalTS.y+nw*s.normalTS.z);
                     }
                 }

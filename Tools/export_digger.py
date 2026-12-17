@@ -168,7 +168,12 @@ def main(out, bakefile=None, bake_groups=()):
   nm/=np.maximum(1e-8,np.linalg.norm(nm,axis=1))[:,None]
   uv=np.zeros((len(lp),2),dtype=np.float32)
   if me.uv_layers and me.uv_layers.active:me.uv_layers.active.data.foreach_get('uv',uv.ravel())
-  ts=np.empty(ntri*3,dtype=np.int32);me.loop_triangles.foreach_get('loops',ts);ts=ts.reshape(-1,3)[:,[0,2,1]]
+  ts=np.empty(ntri*3,dtype=np.int32);me.loop_triangles.foreach_get('loops',ts);ts=ts.reshape(-1,3)
+  shoe_no=None
+  if group=='Shoe' and o.name in atlas_uv:
+   from ShoeNormals import support_faces
+   shoe_no=support_faces(p,lp[ts],nm[ts])
+  ts=ts[:,[0,2,1]]
   idx=np.empty(ntri,dtype=np.int32);me.loop_triangles.foreach_get('material_index',idx)
   for i in set(idx):
    ma=me.materials[int(i)] if i<len(me.materials) else None
@@ -182,7 +187,8 @@ def main(out, bakefile=None, bake_groups=()):
    ll=ts[idx==i].ravel()
    dat=np.empty((len(ll),11),dtype='<f4')
    dat[:,:3]=p[lp[ll]][:,[1,2,0]]*[-1,1,1]
-   dat[:,3:6]=nm[ll][:,[1,2,0]]*[-1,1,1]
+   nout=shoe_no[idx==i][:,[0,2,1]].reshape(-1,3) if shoe_no is not None else nm[ll]
+   dat[:,3:6]=nout[:,[1,2,0]]*[-1,1,1]
    dat[:,6:8]=(atlas[idx==i][:,[0,2,1]].reshape(-1,2) if atlas is not None else (uv[ll] if matname.startswith('decal_') else 0.))
    dat[:,8]=r;dat[:,9]=met
    rgba=np.tile((*c,finish),(len(ll),1)).astype('uint8')
