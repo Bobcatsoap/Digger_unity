@@ -42,7 +42,11 @@ if __name__=='__main__':
  for n,sets in d.items():
   totals[n]=0
   for ma,v,c,tr in sets:
-   assert ma in ['machine','glass'] or (p/'Decals'/(ma[6:]+'.png')).is_file()
+   if ma.startswith('baked_'):
+    assert all((p/'PBR'/(ma[6:]+'_'+channel+'.png')).is_file() for channel in ('color','normal','surface'))
+    assert v[:,6:8].min()>=-.0001 and v[:,6:8].max()<=1.0001
+   else:
+    assert ma in ['machine','glass'] or (ma.startswith('decal_') and (p/'Decals'/(ma[6:]+'.png')).is_file())
    e1=v[tr[:,1],:3]-v[tr[:,0],:3]; e2=v[tr[:,2],:3]-v[tr[:,0],:3]
    N=np.cross(e1,e2)
    nonzero=np.linalg.norm(N,axis=1)>.00000004

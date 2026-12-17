@@ -4,6 +4,10 @@ Shader "DiggerPC/Machine Surface"
     {
         _BaseMap ("Reference grey", 2D) = "white" {}
         _Detail ("Fine aggregate (sRGB)", 2D) = "white" {}
+        _BakedColor ("Source paint / wear (sRGB)", 2D) = "white" {}
+        [Normal] _BakedNormal ("Source bevel & surface normals", 2D) = "bump" {}
+        _BakedSurface ("Source metallic / roughness / occlusion", 2D) = "white" {}
+        [HideInInspector] _PbrAtlas ("Use dedicated wear atlas", Float) = 0
         _BaseColor ("Multiplier (linear)", Color) = (1,1,1,1)
         _Soil ("Yard surface", Range(0,1)) = 0
         _Wear ("Surface patina", Range(0,1)) = 0.72
@@ -39,18 +43,23 @@ Shader "DiggerPC/Machine Surface"
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
             TEXTURE2D(_Detail);
             SAMPLER(sampler_Detail);
+            TEXTURE2D(_BakedColor); SAMPLER(sampler_BakedColor);
+            TEXTURE2D(_BakedNormal); SAMPLER(sampler_BakedNormal);
+            TEXTURE2D(_BakedSurface); SAMPLER(sampler_BakedSurface);
             CBUFFER_START(UnityPerMaterial)
             float4 _BaseColor;
             float _Soil;
             float _Wear;
+            float _PbrAtlas;
             CBUFFER_END
             struct A {
-                float3 p:POSITION; float3 n:NORMAL; float4 color:COLOR; float2 uv:TEXCOORD0; float2 surface:TEXCOORD1;
+                float3 p:POSITION; float3 n:NORMAL; float4 color:COLOR; float2 uv:TEXCOORD0; float2 surface:TEXCOORD1; float4 tangent:TANGENT;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
             struct V {
                 float4 positionCS:SV_POSITION; float3 world:TEXCOORD0; float3 normal:TEXCOORD1; float3 local:TEXCOORD2;
                 float4 color:TEXCOORD3; float2 surface:TEXCOORD4; half fog:TEXCOORD5; half3 vertexSH:TEXCOORD6;
+                float2 uv:TEXCOORD7; half4 tangentWS:TEXCOORD8;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -59,32 +68,57 @@ Shader "DiggerPC/Machine Surface"
                 VertexPositionInputs a=GetVertexPositionInputs(i.p);
                 o.positionCS=a.positionCS;o.world=a.positionWS;o.normal=TransformObjectToWorldNormal(i.n);o.local=i.p;
                 o.color=i.color;o.surface=i.surface;o.fog=ComputeFogFactor(o.positionCS.z);
+                o.uv=i.uv;
+                o.tangentWS=half4(TransformObjectToWorldDir(i.tangent.xyz,false),i.tangent.w*GetOddNegativeScale());
                 OUTPUT_SH(o.normal,o.vertexSH);
                 return o;
             }
             half4 Frag(V i):SV_Target {
                 UNITY_SETUP_INSTANCE_ID(i);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                float3 p=i.local;
                 half3 nw=NormalizeNormalPerPixel(i.normal);
-                half3 n=abs(TransformWorldToObjectDir(nw));
-                n=max(n*n*n,half3(.002,.002,.002));n/=n.x+n.y+n.z;
-                float3 fine=p*1.28;float3 broad=p*.188;
-                half3 d=SAMPLE_TEXTURE2D(_Detail,sampler_Detail,fine.zy).rgb*n.x+
-                    SAMPLE_TEXTURE2D(_Detail,sampler_Detail,fine.xz).rgb*n.y+
-                    SAMPLE_TEXTURE2D(_Detail,sampler_Detail,fine.xy).rgb*n.z;
-                half3 df=SAMPLE_TEXTURE2D(_Detail,sampler_Detail,broad.xz+half2(.38,.27)).rgb;
-                half grit=saturate(dot(d,half3(.25,.51,.24))*3.12);
-                half patina=i.color.a*_Wear;
-                half3 source=SRGBToLinear(saturate(i.color.rgb))*_BaseColor.rgb;
-                half3 layer=lerp(source,source*lerp(.63,1.14,grit),patina);
-                half soilMix=smoothstep(.18,.82,dot(df,half3(.31,.56,.13)));
-                half3 terrain=lerp(d*.69,d*1.21,soilMix)*half3(1.05,1.01,.91);
                 SurfaceData s=(SurfaceData)0;
-                s.albedo=lerp(layer,terrain,_Soil);s.alpha=1;
-                s.metallic=lerp(i.surface.y,0,_Soil);
-                s.smoothness=lerp(saturate(1-i.surface.x+patina*(grit-.5)*.17),.23,_Soil);
-                s.normalTS=half3(0,0,1);s.occlusion=lerp(1,lerp(.76,1,grit),patina);
+                s.alpha=1;
+                s.normalTS=half3(0,0,1);
+                UNITY_BRANCH
+                if (_PbrAtlas>.5)
+                {
+                    s.albedo=SAMPLE_TEXTURE2D(_BakedColor,sampler_BakedColor,i.uv).rgb;
+                    half3 material=SAMPLE_TEXTURE2D(_BakedSurface,sampler_BakedSurface,i.uv).rgb;
+                    s.metallic=material.r;
+                    s.smoothness=1-material.g;
+                    s.occlusion=lerp(.34,1,material.b);
+                    float3 tangent=i.tangentWS.xyz-nw*dot(nw,i.tangentWS.xyz);
+                    float tangentLengthSq=dot(tangent,tangent);
+                    if (tangentLengthSq>.001)
+                    {
+                        tangent*=rsqrt(tangentLengthSq);
+                        float3 bitangent=cross(nw,tangent)*i.tangentWS.w;
+                        s.normalTS=UnpackNormalScale(SAMPLE_TEXTURE2D(_BakedNormal,sampler_BakedNormal,i.uv),1);
+                        nw=NormalizeNormalPerPixel(tangent*s.normalTS.x+bitangent*s.normalTS.y+nw*s.normalTS.z);
+                    }
+                }
+                else
+                {
+                    float3 p=i.local;
+                    half3 n=abs(TransformWorldToObjectDir(nw));
+                    n=max(n*n*n,half3(.002,.002,.002));n/=n.x+n.y+n.z;
+                    float3 fine=p*1.28;float3 broad=p*.188;
+                    half3 d=SAMPLE_TEXTURE2D(_Detail,sampler_Detail,fine.zy).rgb*n.x+
+                        SAMPLE_TEXTURE2D(_Detail,sampler_Detail,fine.xz).rgb*n.y+
+                        SAMPLE_TEXTURE2D(_Detail,sampler_Detail,fine.xy).rgb*n.z;
+                    half3 df=SAMPLE_TEXTURE2D(_Detail,sampler_Detail,broad.xz+half2(.38,.27)).rgb;
+                    half grit=saturate(dot(d,half3(.25,.51,.24))*3.12);
+                    half patina=i.color.a*_Wear;
+                    half3 source=SRGBToLinear(saturate(i.color.rgb))*_BaseColor.rgb;
+                    half3 layer=lerp(source,source*lerp(.63,1.14,grit),patina);
+                    half soilMix=smoothstep(.18,.82,dot(df,half3(.31,.56,.13)));
+                    half3 terrain=lerp(d*.69,d*1.21,soilMix)*half3(1.05,1.01,.91);
+                    s.albedo=lerp(layer,terrain,_Soil);s.alpha=1;
+                    s.metallic=lerp(i.surface.y,0,_Soil);
+                    s.smoothness=lerp(saturate(1-i.surface.x+patina*(grit-.5)*.17),.23,_Soil);
+                    s.normalTS=half3(0,0,1);s.occlusion=lerp(1,lerp(.76,1,grit),patina);
+                }
                 InputData id=(InputData)0;
                 id.positionWS=i.world; id.positionCS=i.positionCS;id.normalWS=nw;id.viewDirectionWS=GetWorldSpaceNormalizeViewDir(i.world);
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)

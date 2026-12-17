@@ -1,0 +1,486 @@
+{
+  "source": "CAT_320_Next_Gen.blend",
+  "mode": "Cycles source procedural material and targeted high-to-low",
+  "atlases": {
+    "Upper": {
+      "resolution": 2048,
+      "parts": [
+        "Swing frame • welded",
+        "Formed skirt",
+        "Formed skirt.001",
+        "Monobloc   •   contoured tail",
+        "C4.4    /    upper housing",
+        "Upper swage  /  storm lip",
+        "Service panel   •   punched",
+        "Filter module   /   side",
+        "Mid    /    infill",
+        "Service swage   /   perimeter",
+        "Cab intake cowl",
+        "Hood / stiffening header",
+        "Filter module   /   side.001",
+        "Mid    /    infill.001",
+        "Service swage   /   perimeter.001",
+        "Engine access  /  formed door",
+        "Access door  /  folded edge",
+        "Access door  /  folded edge.001",
+        "Access door   /   web",
+        "Access door   /   web.001",
+        "Access door   /   web.002",
+        "Access door   /   web.003",
+        "Right bank   /   fuel tank",
+        "Access   /   polymer shroud",
+        "Toolbox  /  lid",
+        "Toolbox side panel",
+        "Engine access / formed",
+        "Engine access / formed.001",
+        "Boom foot   /   cheek",
+        "Boom foot   /   cheek.001"
+      ],
+      "part_count": 30,
+      "original_triangles": 39370,
+      "realtime_triangles": 30674,
+      "uv_area": 0.611,
+      "uv_degenerate": 10,
+      "channels": {
+        "Color": "sRGB",
+        "Normal": "Tangent, linear data",
+        "Surface": "R Metallic, G Roughness, B Self AO"
+      },
+      "source_materials": [
+        "01  /  Highway yellow  •  powder coat",
+        "03  /  Service panels   •  enamel",
+        "05  /  Sill  •  heavy enamel",
+        "21  /  Cab   •   anthracite finish"
+      ],
+      "bakes": [
+        {
+          "channel": "color",
+          "bytes": 5512784,
+          "encoding": "sRGB",
+          "filled": 0.7605,
+          "rgb_stdev": [
+            0.20166,
+            0.13471,
+            0.05284
+          ],
+          "mean": [
+            0.78362,
+            0.56124,
+            0.16269
+          ],
+          "dimension": 2048
+        },
+        {
+          "channel": "surface",
+          "bytes": 4939151,
+          "encoding": "Non-Color",
+          "filled": 0.7605,
+          "rgb_stdev": [
+            0.06786,
+            0.10357,
+            0.3944
+          ],
+          "mean": [
+            0.13125,
+            0.39137,
+            0.69335
+          ],
+          "dimension": 2048
+        },
+        {
+          "channel": "normal",
+          "bytes": 2941117,
+          "encoding": "Non-Color",
+          "filled": 1.0,
+          "rgb_stdev": [
+            0.04876,
+            0.02488,
+            0.24416
+          ],
+          "mean": [
+            0.50168,
+            0.50143,
+            0.93221
+          ],
+          "dimension": 2048,
+          "validation": "Negative and ambiguous projection rays flatten progressively; grazing slope capped for BC5 forward-hemisphere reconstruction.",
+          "weak_or_backface_percent": 6.67
+        }
+      ]
+    },
+    "Boom": {
+      "resolution": 2048,
+      "parts": [
+        "Boom  •  welded box",
+        "Upper flange",
+        "Lower flange",
+        "Boom fork  /  outer lugs",
+        "Bushing backing   •   forged",
+        "Web doubler  /  heel",
+        "Stick cylinder / saddle",
+        "Boom fork  /  outer lugs.001",
+        "Bushing backing   •   forged.001",
+        "Web doubler  /  heel.001",
+        "Stick cylinder / saddle.001"
+      ],
+      "part_count": 11,
+      "original_triangles": 13536,
+      "realtime_triangles": 9092,
+      "uv_area": 0.3434,
+      "uv_degenerate": 0,
+      "channels": {
+        "Color": "sRGB",
+        "Normal": "Tangent, linear data",
+        "Surface": "R Metallic, G Roughness, B Self AO"
+      },
+      "source_materials": [
+        "01  /  Highway yellow  •  powder coat",
+        "04  /  Cast bosses"
+      ],
+      "bakes": [
+        {
+          "channel": "color",
+          "bytes": 3422646,
+          "encoding": "sRGB",
+          "filled": 0.4291,
+          "rgb_stdev": [
+            0.12473,
+            0.08759,
+            0.06391
+          ],
+          "mean": [
+            0.82061,
+            0.58828,
+            0.13868
+          ],
+          "dimension": 2048
+        },
+        {
+          "channel": "surface",
+          "bytes": 3064135,
+          "encoding": "Non-Color",
+          "filled": 0.4291,
+          "rgb_stdev": [
+            0.06872,
+            0.10673,
+            0.4164
+          ],
+          "mean": [
+            0.15523,
+            0.42637,
+            0.66404
+          ],
+          "dimension": 2048
+        },
+        {
+          "channel": "normal",
+          "bytes": 1947645,
+          "encoding": "Non-Color",
+          "filled": 1.0,
+          "rgb_stdev": [
+            0.01642,
+            0.01561,
+            0.04382
+          ],
+          "mean": [
+            0.50149,
+            0.50175,
+            0.99736
+          ],
+          "dimension": 2048,
+          "validation": "Negative and ambiguous projection rays flatten progressively; grazing slope capped for BC5 forward-hemisphere reconstruction.",
+          "weak_or_backface_percent": 0.208
+        }
+      ]
+    },
+    "Bucket": {
+      "resolution": 2048,
+      "parts": [
+        "Rolled back    •    32 mm",
+        "Through-hardened  /  cutting edge",
+        "Top box-section",
+        "Lug  /  B hitch",
+        "Side shell  /  HD",
+        "Cast sidebar",
+        "G.E.T.  /  cheek insert",
+        "Replaceable cutter",
+        "Wear plate   /   side",
+        "Lug  /  B hitch.001",
+        "Side shell  /  HD.001",
+        "Cast sidebar.001",
+        "G.E.T.  /  cheek insert.001",
+        "Replaceable cutter.001",
+        "Wear plate   /   side.001",
+        "Heel runner   /   01",
+        "Adapter  /  weld-on",
+        "Point  /  general duty",
+        "Heel runner   /   02",
+        "Adapter  /  weld-on.001",
+        "Point  /  general duty.001",
+        "Heel runner   /   03",
+        "Adapter  /  weld-on.002",
+        "Point  /  general duty.002",
+        "Heel runner   /   04",
+        "Adapter  /  weld-on.003",
+        "Point  /  general duty.003",
+        "Heel runner   /   05",
+        "Adapter  /  weld-on.004",
+        "Point  /  general duty.004"
+      ],
+      "part_count": 30,
+      "original_triangles": 28700,
+      "realtime_triangles": 20518,
+      "uv_area": 0.4638,
+      "uv_degenerate": 13,
+      "channels": {
+        "Color": "sRGB",
+        "Normal": "Tangent, linear data",
+        "Surface": "R Metallic, G Roughness, B Self AO"
+      },
+      "source_materials": [
+        "30  /  HD shell    •   abrasion",
+        "31  /  HD liner   •   burnished earth",
+        "32  /  Ground engaging tools   •   heat treated"
+      ],
+      "bakes": [
+        {
+          "channel": "color",
+          "bytes": 5084102,
+          "encoding": "sRGB",
+          "filled": 0.6064,
+          "rgb_stdev": [
+            0.13362,
+            0.08041,
+            0.08241
+          ],
+          "mean": [
+            0.51081,
+            0.42405,
+            0.3146
+          ],
+          "dimension": 2048
+        },
+        {
+          "channel": "surface",
+          "bytes": 5014347,
+          "encoding": "Non-Color",
+          "filled": 0.6064,
+          "rgb_stdev": [
+            0.22474,
+            0.09628,
+            0.42783
+          ],
+          "mean": [
+            0.38096,
+            0.54062,
+            0.56578
+          ],
+          "dimension": 2048
+        },
+        {
+          "channel": "normal",
+          "bytes": 4763749,
+          "encoding": "Non-Color",
+          "filled": 1.0,
+          "rgb_stdev": [
+            0.06053,
+            0.04767,
+            0.14056
+          ],
+          "mean": [
+            0.50085,
+            0.50122,
+            0.97123
+          ],
+          "dimension": 2048,
+          "validation": "Negative and ambiguous projection rays flatten progressively; grazing slope capped for BC5 forward-hemisphere reconstruction.",
+          "weak_or_backface_percent": 2.884
+        }
+      ]
+    },
+    "Stick": {
+      "resolution": 1024,
+      "parts": [
+        "Stick   •   R2.9 B1",
+        "Stick  •  front flange",
+        "Stick  •  back flange",
+        "Crowd rod clevis",
+        "Bucket cylinder clevis",
+        "Stick nose   /  cheek",
+        "Crowd rod clevis.001",
+        "Bucket cylinder clevis.001",
+        "Stick nose   /  cheek.001"
+      ],
+      "part_count": 9,
+      "original_triangles": 9780,
+      "realtime_triangles": 5764,
+      "uv_area": 0.5794,
+      "uv_degenerate": 4,
+      "channels": {
+        "Color": "sRGB",
+        "Normal": "Tangent, linear data",
+        "Surface": "R Metallic, G Roughness, B Self AO"
+      },
+      "source_materials": [
+        "01  /  Highway yellow  •  powder coat",
+        "04  /  Cast bosses"
+      ],
+      "bakes": [
+        {
+          "channel": "color",
+          "bytes": 1434575,
+          "encoding": "sRGB",
+          "filled": 0.7231,
+          "rgb_stdev": [
+            0.12908,
+            0.08859,
+            0.06878
+          ],
+          "mean": [
+            0.81775,
+            0.5863,
+            0.13867
+          ],
+          "dimension": 1024
+        },
+        {
+          "channel": "surface",
+          "bytes": 1282340,
+          "encoding": "Non-Color",
+          "filled": 0.7231,
+          "rgb_stdev": [
+            0.08041,
+            0.10471,
+            0.40431
+          ],
+          "mean": [
+            0.16867,
+            0.42261,
+            0.68035
+          ],
+          "dimension": 1024
+        },
+        {
+          "channel": "normal",
+          "bytes": 880080,
+          "encoding": "Non-Color",
+          "filled": 1.0,
+          "rgb_stdev": [
+            0.0423,
+            0.01927,
+            0.07212
+          ],
+          "mean": [
+            0.50114,
+            0.50137,
+            0.99208
+          ],
+          "dimension": 1024,
+          "validation": "Negative and ambiguous projection rays flatten progressively; grazing slope capped for BC5 forward-hemisphere reconstruction.",
+          "weak_or_backface_percent": 0.709
+        }
+      ]
+    },
+    "Base": {
+      "resolution": 1024,
+      "parts": [
+        "Roller frame  /  spine",
+        "Roller frame • sole",
+        "Access fascia",
+        "Shoulder seat",
+        "Inspection • reliefs",
+        "Access fascia.001",
+        "Shoulder seat.001",
+        "Inspection • reliefs.001",
+        "Recoil shield",
+        "Recoil shield.001",
+        "Drive carrier   /   outer web",
+        "Planetary drive",
+        "Final drive  /  cover",
+        "Roller frame  /  spine.001",
+        "Roller frame • sole.001",
+        "Access fascia.002",
+        "Shoulder seat.002",
+        "Inspection • reliefs.002",
+        "Access fascia.003",
+        "Shoulder seat.003",
+        "Inspection • reliefs.003",
+        "Recoil shield.002",
+        "Recoil shield.003",
+        "Drive carrier   /   outer web.001",
+        "Planetary drive.001",
+        "Final drive  /  cover.001",
+        "X-frame  /  welded bolster"
+      ],
+      "part_count": 27,
+      "original_triangles": 24404,
+      "realtime_triangles": 16636,
+      "uv_area": 0.5138,
+      "uv_degenerate": 0,
+      "channels": {
+        "Color": "sRGB",
+        "Normal": "Tangent, linear data",
+        "Surface": "R Metallic, G Roughness, B Self AO"
+      },
+      "source_materials": [
+        "10  /  Carbody   •   graphite",
+        "14  /  Hot rolled"
+      ],
+      "bakes": [
+        {
+          "channel": "color",
+          "bytes": 1452438,
+          "encoding": "sRGB",
+          "filled": 0.8002,
+          "rgb_stdev": [
+            0.04613,
+            0.03786,
+            0.02982
+          ],
+          "mean": [
+            0.30587,
+            0.26489,
+            0.23038
+          ],
+          "dimension": 1024
+        },
+        {
+          "channel": "surface",
+          "bytes": 1576040,
+          "encoding": "Non-Color",
+          "filled": 0.8002,
+          "rgb_stdev": [
+            0.07998,
+            0.05878,
+            0.4354
+          ],
+          "mean": [
+            0.34978,
+            0.58754,
+            0.5056
+          ],
+          "dimension": 1024
+        },
+        {
+          "channel": "normal",
+          "bytes": 1296340,
+          "encoding": "Non-Color",
+          "filled": 1.0,
+          "rgb_stdev": [
+            0.0783,
+            0.02591,
+            0.06963
+          ],
+          "mean": [
+            0.49871,
+            0.50018,
+            0.9876
+          ],
+          "dimension": 1024,
+          "validation": "Negative and ambiguous projection rays flatten progressively; grazing slope capped for BC5 forward-hemisphere reconstruction.",
+          "weak_or_backface_percent": 0.528
+        }
+      ]
+    }
+  }
+}

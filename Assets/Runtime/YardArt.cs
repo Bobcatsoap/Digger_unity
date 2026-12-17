@@ -21,24 +21,26 @@ namespace DiggerPC
         {
             machine=model;parent=MachineRig.Node("Slate Cut | practice yard",root);
             var sun=MachineRig.Node("Sun / diffuse afternoon",parent).gameObject.AddComponent<Light>();
-            sun.type=LightType.Directional;sun.intensity=2.65f;sun.useColorTemperature=true;sun.colorTemperature=5620;
+            sun.type=LightType.Directional;sun.intensity=2.4f;sun.useColorTemperature=true;sun.colorTemperature=5480;
             sun.shadows=LightShadows.Soft;sun.shadowStrength=.82f;sun.shadowNormalBias=.24f;sun.shadowBias=.058f;
             sun.transform.rotation=Quaternion.Euler(49,146,0);
             Light sky=MachineRig.Node("Diffuse fill",parent).gameObject.AddComponent<Light>();
-            sky.type=LightType.Directional;sky.color=new Color(.60f,.73f,.86f);sky.intensity=.59f;
+            sky.type=LightType.Directional;sky.color=new Color(.60f,.73f,.86f);sky.intensity=.46f;
             sky.transform.rotation=Quaternion.Euler(26,-45,0);
             RenderSettings.ambientMode=AmbientMode.Trilight;
             RenderSettings.ambientSkyColor=new Color(.68f,.74f,.80f);
             RenderSettings.ambientEquatorColor=new Color(.48f,.49f,.47f);
             RenderSettings.ambientGroundColor=new Color(.35f,.32f,.27f);
-            RenderSettings.sun=sun;RenderSettings.ambientIntensity=1.16f;
+            RenderSettings.sun=sun;RenderSettings.ambientIntensity=1.08f;
             RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;
             RenderSettings.fogColor=new Color(.65f,.71f,.72f);RenderSettings.fogDensity=.0108f;
             Shader skyShader=Resources.Load<Shader>("Cat320/YardSky");
             if(skyShader)RenderSettings.skybox=new Material(skyShader);
             RenderSettings.defaultReflectionMode=DefaultReflectionMode.Custom;
-            RenderSettings.customReflectionTexture=Reflection();
-            RenderSettings.reflectionIntensity=.57f;
+            // The HDRI is specular only; the existing procedural sky stays the background.
+            var quarry=Resources.Load<Cubemap>("Cat320/PBR/QuarryReflection");
+            RenderSettings.customReflectionTexture=quarry ? quarry : Reflection();
+            RenderSettings.reflectionIntensity=quarry ? .79f : .57f;
 
             Geometry floor=new Geometry();
             floor.Quad(new Vector3(-92,0,-92),new Vector3(-92,0,92),new Vector3(92,0,92),new Vector3(92,0,-92),Chalk,0,.8f);

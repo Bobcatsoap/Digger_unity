@@ -10,7 +10,7 @@ from mathutils import Vector, Matrix
 from mathutils.geometry import convex_hull_2d
 import numpy as np
 
-def main(out):
+def main(out, bakefile=None, bake_groups=()):
  out.mkdir(parents=True,exist_ok=True)
  matsdir=out/'Decals'; matsdir.mkdir(exist_ok=True)
  bpy.context.scene.frame_set(1)
@@ -114,13 +114,21 @@ def main(out):
 
  groups=defaultdict(lambda:defaultdict(list));counts=defaultdict(lambda:[0,0])
  info={}
+ source_dg=bpy.context.evaluated_depsgraph_get()
+ baker=None
+ if bakefile:
+  sys.path.insert(0,str(Path(__file__).resolve().parent))
+  from WearAtlas import SurfacePrep
+  baker=SurfacePrep(bakefile,bake_groups)
  wanted=[]
+ bucket_hull_samples=[]
  for o,col in own.items():
   if o.type!='MESH' or len(o.data.polygons)==0:continue
   group=classify(o,col)
   if group is None:continue
   d=o.dimensions; length=max(d)
   if length < .029 and not any(x in o.name for x in ['Warning','Decal','Transfer']):continue
+  if baker and baker.qualifies(o,group):baker.capture_high(o,group,source_dg)
   # Preserve bevels used on silhouettes; truncate stacked detail bevels. Geometry
   # is decimated individually so a narrow fitting can't lose to a large panel.
   for m in list(o.modifiers):
@@ -138,6 +146,8 @@ def main(out):
     m=o.modifiers.new('Runtime silhouette reduction','DECIMATE');m.ratio=ratio
   wanted.append((o,group))
  bpy.context.view_layer.update();DG=bpy.context.evaluated_depsgraph_get()
+ atlas_uv=baker.bake_uvs(wanted,DG) if baker else {}
+ DG=bpy.context.evaluated_depsgraph_get()
  for o,group in wanted:
   counts[group][0]+=1
   ob=o.evaluated_get(DG);me=ob.to_mesh(preserve_all_data_layers=False,depsgraph=DG)
@@ -163,16 +173,22 @@ def main(out):
   for i in set(idx):
    ma=me.materials[int(i)] if i<len(me.materials) else None
    matname,c,r,met,finish=appearance(ma,matsdir,info)
+   orig=matname
+   atlas=atlas_uv.get(o.name) if orig=='machine' else None
+   if atlas is not None:
+    assert len(atlas)==ntri,(o.name,len(atlas),ntri)
+    matname='baked_'+group.lower()
    key=(group,matname)
    ll=ts[idx==i].ravel()
    dat=np.empty((len(ll),11),dtype='<f4')
    dat[:,:3]=p[lp[ll]][:,[1,2,0]]*[-1,1,1]
    dat[:,3:6]=nm[ll][:,[1,2,0]]*[-1,1,1]
-   dat[:,6:8]=uv[ll] if matname.startswith('decal_') else 0.
+   dat[:,6:8]=(atlas[idx==i][:,[0,2,1]].reshape(-1,2) if atlas is not None else (uv[ll] if matname.startswith('decal_') else 0.))
    dat[:,8]=r;dat[:,9]=met
    rgba=np.tile((*c,finish),(len(ll),1)).astype('uint8')
    dat[:,10]=rgba.view('<f4').ravel()
    groups[group][matname].append(dat)
+   if group=='Bucket' and orig=='machine':bucket_hull_samples.append(dat)
   ob.to_mesh_clear()
 
  print('Groups',dict(counts),flush=True)
@@ -202,7 +218,7 @@ def main(out):
     f.write(verts.tobytes());f.write(tri.tobytes())
     totals[g]=totals.get(g,0)+len(tri)//3
  track,phases=path_track(cols)
- bcoords=np.concatenate(groups['Bucket']['machine'],axis=0)[:,:3]+np.asarray(coord(D))
+ bcoords=np.concatenate(bucket_hull_samples,axis=0)[:,:3]+np.asarray(coord(D))
  yz=[Vector((float(p[2]),float(p[1]))) for p in bcoords[::3]]
  hull=[point((yz[i].x,-.041,yz[i].y)) for i in convex_hull_2d(yz)]
  conf=dict(model='CAT 320 Next Gen / 07H reach',units='m',**{k:coord(v) for k,v in pins.items()},
@@ -213,6 +229,7 @@ def main(out):
  (out.parent.parent.parent/'Docs'/'Geometry.json').write_text(json.dumps(dict(triangles=totals,unique=conf['triangleCountUnique'],drawn=conf['trianglesMoving'],materials=info,source=str('CAT_320_Next_Gen.blend')),indent=2,ensure_ascii=False))
  ground=bpy.data.images.get('sandy_gravel_diff_2k.jpg')
  if ground and ground.packed_file:(out/'QuarryGravel.jpg').write_bytes(ground.packed_file.data)
+ if baker:baker.finish(out/'PBR')
  print('COMPLETE',totals,conf['triangleCountUnique'],conf['trianglesMoving'],len(flexobjs),(out/'Machine.dcat').stat().st_size,flush=True)
 
 def point(p):return dict(zip('xyz',coord(p)))
@@ -277,4 +294,7 @@ def path_track(c):
   assert s>last
   last=s;phases.append(round(float(s),7))
  return [dict(distance=round(i*float(seg[-1])/520,7),forward=round(float(v[0]),7),height=round(float(v[1]),7)) for i,v in enumerate(tr)],phases
-if __name__=='__main__':main(Path(sys.argv[sys.argv.index('--')+1]).resolve())
+if __name__=='__main__':
+ argv=sys.argv[sys.argv.index('--')+1:]
+ if len(argv) not in (1,2,3):raise SystemExit('Provide Cat320 output path, optional bake-scene output .blend, optional CSV group names')
+ main(Path(argv[0]).resolve(),Path(argv[1]).resolve() if len(argv)>1 else None,argv[2].split(',') if len(argv)>2 else ('Upper','Boom','Bucket','Stick','Base'))

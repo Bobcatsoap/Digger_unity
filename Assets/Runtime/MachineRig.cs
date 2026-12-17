@@ -162,6 +162,27 @@ namespace DiggerPC
         public Material GetMaterial(string key)
         {
             if(materials.TryGetValue(key,out var exists))return exists;
+            if(key.StartsWith("baked_",StringComparison.Ordinal))
+            {
+                var path="Cat320/PBR/"+key.Substring(6);
+                var albedo=Resources.Load<Texture2D>(path+"_color");
+                var normal=Resources.Load<Texture2D>(path+"_normal");
+                var surface=Resources.Load<Texture2D>(path+"_surface");
+                var fallback=GetMaterial("machine");
+                if(!albedo||!normal||!surface)
+                {
+                    Debug.LogWarning("Incomplete CAT wear atlas: "+path+". Using standard machine material.");
+                    materials.Add(key,fallback);
+                    return fallback;
+                }
+                var baked=new Material(fallback){name="CAT baked / "+key.Substring(6)};
+                baked.SetTexture("_BakedColor",albedo);
+                baked.SetTexture("_BakedNormal",normal);
+                baked.SetTexture("_BakedSurface",surface);
+                baked.SetFloat("_PbrAtlas",1);
+                materials.Add(key,baked);
+                return baked;
+            }
             Shader shader;
             if(key=="machine"||key=="gravel"||key=="rubber")
             {
