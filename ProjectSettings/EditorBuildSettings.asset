@@ -6,6 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/PracticeYard.unity
-    guid: 6d280d84e3f4598db1d3595c0b100f53
+    path: Assets/Scenes/ExcavatorSim.unity
+    guid: 16e1985574ff1e34196ad7cd1a8f69c1
   m_configObjects: {}
