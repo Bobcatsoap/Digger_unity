@@ -1,0 +1,56 @@
+{
+  "name": "CAT 320 Roadside Utility Trench Construction Scene",
+  "fbx_path": "Assets/Models/Environment/RoadsideScene.fbx",
+  "textures_dir": "Assets/Models/Environment/Textures/",
+  "baked_textures_dir": "Assets/Models/Environment/Textures/Baked/",
+  "fbx_size_mb": 7.1,
+  "total_triangles": 92586,
+  "per_part_triangles": {
+    "Curbs_And_Trench": 50884,
+    "Spoil_And_Debris": 39306,
+    "Roadwork_Markers": 2390,
+    "Road_Asphalt": 2,
+    "Road_Verge_Ground": 4
+  },
+  "alignment": "Aligned 1:1 with Excavator.fbx at world origin (0,0,0), Y=0.0 ground, +Z forward, +X right. Place RoadsideScene at (0,0,0) with identity rotation.",
+  "baked_pbr_maps": {
+    "Curbs_And_Trench": {
+      "material_name": "MAT_Env_Curbs_And_Trench",
+      "resolution": 2048,
+      "base_color": "Assets/Models/Environment/Textures/Baked/Curbs_And_Trench_BaseColor.png",
+      "metallic_smoothness": "Assets/Models/Environment/Textures/Baked/Curbs_And_Trench_MetallicSmoothness.png",
+      "normal": "Assets/Models/Environment/Textures/Baked/Curbs_And_Trench_Normal.png",
+      "ao": "Assets/Models/Environment/Textures/Baked/Curbs_And_Trench_AO.png"
+    },
+    "Spoil_And_Debris": {
+      "material_name": "MAT_Env_Spoil_And_Debris",
+      "resolution": 2048,
+      "base_color": "Assets/Models/Environment/Textures/Baked/Spoil_And_Debris_BaseColor.png",
+      "metallic_smoothness": "Assets/Models/Environment/Textures/Baked/Spoil_And_Debris_MetallicSmoothness.png",
+      "normal": "Assets/Models/Environment/Textures/Baked/Spoil_And_Debris_Normal.png",
+      "ao": "Assets/Models/Environment/Textures/Baked/Spoil_And_Debris_AO.png"
+    },
+    "Roadwork_Markers": {
+      "material_name": "MAT_Env_Roadwork_Markers",
+      "resolution": 1024,
+      "base_color": "Assets/Models/Environment/Textures/Baked/Roadwork_Markers_BaseColor.png",
+      "metallic_smoothness": "Assets/Models/Environment/Textures/Baked/Roadwork_Markers_MetallicSmoothness.png",
+      "normal": "Assets/Models/Environment/Textures/Baked/Roadwork_Markers_Normal.png",
+      "ao": "Assets/Models/Environment/Textures/Baked/Roadwork_Markers_AO.png"
+    }
+  },
+  "tiled_textures": [
+    "asphalt_04_diffuse.png",
+    "asphalt_04_displacement.png",
+    "asphalt_04_rough.png",
+    "brown_mud_dry_diffuse.png",
+    "brown_mud_dry_displacement.png",
+    "brown_mud_dry_rough.png",
+    "sandy_gravel_diffuse.png",
+    "sandy_gravel_displacement.png",
+    "scuffed_cement_diffuse.png",
+    "scuffed_cement_displacement.png",
+    "scuffed_cement_rough.png"
+  ],
+  "collider_guidance": "Add MeshCollider on Curbs_And_Trench, Road_Asphalt, Road_Verge_Ground, and Spoil_And_Debris (or flat driving plane at Y=0 with trench pit cutout in front of bucket around Z=+4..+8)."
+}
